@@ -1,118 +1,80 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cosmic Idle Defense</title>
-    <!-- 引入 Phaser 3 2D 引擎 -->
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #0b0c10; /* 宇宙深色背景 */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            color: white;
-            font-family: sans-serif;
-        }
-        #game-container {
-            border: 2px solid #45a29e;
-            box-shadow: 0 0 20px rgba(69, 162, 158, 0.5);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星際支配者：無限異星 v2.0-Alpha</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', 'Orbitron', sans-serif;
+      background-color: #030712;
+      color: #f3f4f6;
+      user-select: none;
+    }
+    /* 隱藏原生滾動條使頁面精緻 */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 2px; }
+  </style>
 </head>
-<body>
-    <div id="game-container"></div>
+<body class="h-screen w-screen overflow-hidden flex flex-col bg-[#03060f]">
 
-    <script>
-        // 遊戲主場景：未來作為 ECS (實體組件系統) 的運作核心
-        class MainScene extends Phaser.Scene {
-            constructor() {
-                super({ key: 'MainScene' });
-                
-                // 1. 把舊版的「全域變數」移到這裡
-                // 以前可能是 let gold = 0; let hp = 100;
-                this.gold = 0;
-                this.hp = 100;
-                this.enemies = []; // 用來存放舊版的敵人資料
-                this.lastFired = 0; // 紀錄上次射擊時間
-            }
+  <header class="bg-gray-950/80 border-b border-gray-900 px-6 py-2.5 flex justify-between items-center flex-shrink-0 z-20 backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-blue-500 to-indigo-600 flex items-center justify-center shadow-md">
+        <span class="text-white text-base">🌌</span>
+      </div>
+      <div>
+        <h1 class="text-base font-black font-mono tracking-wider bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+          COSMIC SENTINEL
+        </h1>
+        <p class="text-[9px] text-gray-500 font-mono tracking-wider">星際支配者：無限異星 ECS v2.0-Alpha</p>
+      </div>
+    </div>
 
-            preload() {
-                // (暫時不需要放東西，除非你有舊版的圖片要載入)
-            }
+    <div class="flex gap-6 items-center">
+      <div class="flex items-center gap-2">
+        <span class="text-base">🪙</span>
+        <div>
+          <div class="text-[9px] text-gray-500 leading-none">晶元金幣</div>
+          <div id="top-gold" class="font-bold text-yellow-300 font-mono text-sm leading-tight">0</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-base">🪐</span>
+        <div>
+          <div class="text-[9px] text-gray-500 leading-none">星空天賦點</div>
+          <div id="top-talent-points" class="font-bold text-purple-300 font-mono text-sm leading-tight">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-            create() {
-                // 2. 把舊版「初始化 UI」或「第一隻敵人生成」的邏輯放在這裡
-                
-                // 顯示遊戲狀態 (取代舊版 HTML 裡的 <div> 或 <span>)
-                this.hpText = this.add.text(20, 20, `基地生命值: ${this.hp}`, { fontSize: '20px', fill: '#ff4c4c' });
-                this.goldText = this.add.text(20, 50, `金幣: ${this.gold}`, { fontSize: '20px', fill: '#ffd700' });
+  <div class="flex-grow flex w-full h-full min-h-0 overflow-hidden relative">
 
-                // 畫一個簡單的防禦塔代表你的基地 (取代原本網頁中心的元素)
-                this.baseTower = this.add.circle(400, 300, 30, 0x45a29e); 
-            }
+    <aside class="w-64 bg-gray-950/60 border-r border-gray-900 p-4 flex flex-col gap-4 flex-shrink-0 justify-between overflow-y-auto">
+      <div class="flex flex-col gap-3">
+        <div class="border-b border-gray-900 pb-2 flex justify-between items-center">
+          <span class="text-xs font-bold text-cyan-400 font-mono tracking-wider">⚙️ 基地系統核心</span>
+          <span class="text-[10px] text-gray-500">Lv.<span id="base-level" class="font-bold text-gray-300">1</span></span>
+        </div>
 
-            update(time, delta) {
-                // 3. 把舊版的「setInterval」或「遊戲主迴圈 (Game Loop)」邏輯移到這裡
-                // 這個函數每秒會自動執行約 60 次 (60 FPS)
+        <div>
+          <div class="flex justify-between items-center text-[10px] text-gray-400 mb-1">
+            <span>核心升級進度</span>
+            <span id="exp-text" class="font-mono text-[9px]">0 / 100</span>
+          </div>
+          <div class="w-full bg-gray-950 h-1.5 rounded-full overflow-hidden border border-gray-900">
+            <div id="exp-progress-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full w-[0%]"></div>
+          </div>
+        </div>
 
-                // 【範例：舊版的定時攻擊邏輯】
-                if (time > this.lastFired) {
-                    this.shootEnemy(); // 執行你的舊版射擊函數
-                    this.lastFired = time + 1000; // 每 1000 毫秒 (1秒) 攻擊一次
-                }
-
-                // 【範例：舊版的敵人移動邏輯】
-                this.enemies.forEach((enemy, index) => {
-                    // 讓敵人往左移動
-                    enemy.x -= 2; 
-                    
-                    // 如果敵人碰到基地 (簡單的碰撞判定)
-                    if (enemy.x <= 430) {
-                        this.hp -= 10;
-                        this.hpText.setText(`基地生命值: ${this.hp}`);
-                        enemy.destroy(); // 移除舊版敵人圖形
-                        this.enemies.splice(index, 1); // 從陣列中移除
-                    }
-                });
-
-                // 舊版的敗北判定
-                if (this.hp <= 0) {
-                    this.add.text(400, 300, 'GAME OVER', { fontSize: '50px', fill: '#ff0000' }).setOrigin(0.5);
-                    this.scene.pause(); // 停止遊戲更新
-                }
-            }
-
-            // 4. 把你舊版的「自訂函數」加在下方
-            shootEnemy() {
-                // 你的舊版攻擊邏輯...
-                // 例如：生成一顆子彈、扣除敵人血量、增加金幣...
-                this.gold += 5;
-                this.goldText.setText(`金幣: ${this.gold}`);
-            }
-        }
-
-        // 遊戲配置參數
-        const config = {
-            type: Phaser.AUTO, // 自動選擇 WebGL 渲染以達到最佳效能
-            width: 800,
-            height: 600,
-            parent: 'game-container',
-            scene: [MainScene],
-            physics: {
-                default: 'arcade', // 啟用基礎物理引擎，用於碰撞判定(子彈打中敵人)
-                arcade: {
-                    debug: false
-                }
-            }
-        };
-
-        // 啟動遊戲實體
-        const game = new Phaser.Game(config);
-    </script>
-</body>
-</html>
+        <div>
+          <div class="flex justify-between items-center text-[10px] text-gray-400 mb-1">
+            <span class="flex items-center gap-1">🛡️ 外圍磁能防護盾</span>
+            <span id="shield-text" class="font-mono text-cyan-400 text-[9px]">50 / 50</span>
+          </div>
+          <div class="w-full bg-gray-950 h-2.5 rounded-full overflow-hidden border border-gray-900 p-[1px]">
+            <div id="shield-progress-bar" class="bg-gradient-to-
