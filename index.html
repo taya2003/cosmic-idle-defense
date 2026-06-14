@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>星際支配者：無限異星 v2.0-Alpha</title>
+  <title>星際支配者：無限異星 v2.0-CSP 安全相容版</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap');
@@ -13,23 +13,18 @@
       color: #f3f4f6;
       user-select: none;
     }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: #0b0f19; }
-    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 2px; }
   </style>
 </head>
 <body class="h-screen w-screen overflow-hidden flex flex-col bg-[#03060f]">
 
-  <header class="bg-gray-950/80 border-b border-gray-900 px-6 py-2.5 flex justify-between items-center flex-shrink-0 z-20 backdrop-blur-md">
+  <header class="bg-gray-950/80 border-b border-gray-900 px-6 py-2.5 flex justify-between items-center flex-shrink-0 z-40 backdrop-blur-md">
     <div class="flex items-center gap-3">
       <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-blue-500 to-indigo-600 flex items-center justify-center shadow-md">
         <span class="text-white text-base">🌌</span>
       </div>
       <div>
-        <h1 class="text-base font-black font-mono tracking-wider bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-          COSMIC SENTINEL
-        </h1>
-        <p class="text-[9px] text-gray-500 font-mono tracking-wider">星際支配者：無限異星 ECS v2.0-Alpha</p>
+        <h1 class="text-base font-black font-mono tracking-wider bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">COSMIC SENTINEL</h1>
+        <p class="text-[9px] text-gray-500 font-mono tracking-wider">星際支配者：無限異星 CSP 解鎖版 v2.0</p>
       </div>
     </div>
 
@@ -51,13 +46,13 @@
     </div>
   </header>
 
-  <div class="flex-grow flex w-full h-full min-h-0 overflow-hidden relative">
+  <div class="flex-grow flex w-full h-full min-h-0 overflow-hidden relative z-10">
 
-    <aside class="w-64 bg-gray-950/60 border-r border-gray-900 p-4 flex flex-col gap-4 flex-shrink-0 justify-between overflow-y-auto">
+    <aside class="w-64 bg-gray-950/60 border-r border-gray-900 p-4 flex flex-col gap-4 flex-shrink-0 justify-between overflow-y-auto relative z-30">
       <div class="flex flex-col gap-3">
         <div class="border-b border-gray-900 pb-2 flex justify-between items-center">
           <span class="text-xs font-bold text-cyan-400 font-mono tracking-wider">⚙️ 基地系統核心</span>
-          <span class="text-[10px] text-gray-500">Lv.<span id="base-level" class="font-bold text-gray-300">1</span></span>
+          <span class="text-[10px] text-gray-500">Lv.<span id="base-level">1</span></span>
         </div>
 
         <div>
@@ -72,7 +67,7 @@
 
         <div>
           <div class="flex justify-between items-center text-[10px] text-gray-400 mb-1">
-            <span class="flex items-center gap-1">🛡️ 外圍磁能防護盾</span>
+            <span>🛡️ 外圍磁能防護盾</span>
             <span id="shield-text" class="font-mono text-cyan-400 text-[9px]">50 / 50</span>
           </div>
           <div class="w-full bg-gray-950 h-2.5 rounded-full overflow-hidden border border-gray-900 p-[1px]">
@@ -82,7 +77,7 @@
 
         <div>
           <div class="flex justify-between items-center text-[10px] text-gray-400 mb-1">
-            <span class="flex items-center gap-1">❤️ 核心裝甲主體</span>
+            <span>❤️ 核心裝甲主體</span>
             <span id="hp-text" class="font-mono text-[9px]">100 / 100</span>
           </div>
           <div class="w-full bg-gray-950 h-2.5 rounded-full overflow-hidden border border-gray-900 p-[1px]">
@@ -94,107 +89,424 @@
       <div class="flex flex-col gap-2 mt-auto">
         <span class="text-[9px] text-gray-500 font-mono tracking-widest text-center">⏱️ 相對時空流速倍率</span>
         <div class="grid grid-cols-3 gap-1">
-          <button onclick="setGameSpeed(1)" id="speed-btn-1" class="speed-btn py-1 text-xs font-bold rounded bg-cyan-400 text-black">1x</button>
-          <button onclick="setGameSpeed(2)" id="speed-btn-2" class="speed-btn py-1 text-xs font-bold rounded bg-gray-900 border border-gray-800 text-gray-400 hover:text-white">2x</button>
-          <button onclick="setGameSpeed(5)" id="speed-btn-5" class="speed-btn py-1 text-xs font-bold rounded bg-gray-900 border border-gray-800 text-gray-400 hover:text-white">5x</button>
+          <button id="speed-btn-1" class="speed-btn py-1 text-xs font-bold rounded bg-gray-900 text-gray-400 border border-gray-800">1x</button>
+          <button id="speed-btn-2" class="speed-btn py-1 text-xs font-bold rounded bg-gray-900 text-gray-400 border border-gray-800">2x</button>
+          <button id="speed-btn-5" class="speed-btn py-1 text-xs font-bold rounded bg-gray-900 text-gray-400 border border-gray-800">5x</button>
         </div>
       </div>
     </aside>
 
-    <main class="flex-grow flex flex-col items-center justify-center bg-[#010207] p-4 relative">
+    <main class="flex-grow flex flex-col items-center justify-center bg-[#010207] p-4 relative z-20">
       <div class="absolute top-4 inset-x-8 flex justify-between items-center z-10 pointer-events-none">
         <div>
           <div class="text-cyan-400 font-extrabold text-xl font-mono tracking-wider" id="hud-wave">WAVE 1</div>
-          <div class="text-[10px] text-purple-400 font-mono">ECS 戰場動態監聽中...</div>
+          <div class="text-[10px] text-purple-400 font-mono">WebGL 戰場運作中...</div>
         </div>
       </div>
-
-      <div id="canvas-container" class="relative max-w-full max-h-full h-[550px] aspect-square rounded-2xl overflow-hidden border border-gray-900 bg-[#000002] shadow-2xl shadow-cyan-950/10">
-        </div>
+      <div id="canvas-container" class="relative w-[550px] h-[550px] rounded-2xl overflow-hidden border border-gray-900 bg-[#000002] shadow-2xl flex items-center justify-center"></div>
     </main>
 
-    <aside class="w-80 bg-gray-950/60 border-l border-gray-900 p-4 flex flex-col gap-3 flex-shrink-0 overflow-y-auto">
-      <nav class="flex border-b border-gray-900 text-[11px] font-bold">
-        <button class="border-b-2 border-cyan-400 text-cyan-400 pb-2 px-1.5">🔬 科研控制台</button>
+    <aside class="w-80 bg-gray-950/60 border-l border-gray-900 p-4 flex flex-col gap-3 flex-shrink-0 overflow-y-auto relative z-50">
+      <nav id="tab-navigation" class="flex border-b border-gray-900 gap-2 flex-shrink-0 text-[11px] font-bold">
+        <button id="tab-btn-attr" class="border-b-2 border-cyan-400 text-cyan-400 pb-2 px-1">📐 屬性</button>
+        <button id="tab-btn-skill" class="border-b-2 border-transparent text-gray-500 pb-2 px-1">🪙 科研</button>
+        <button id="tab-btn-talent" class="border-b-2 border-transparent text-gray-500 pb-2 px-1">🪐 天賦</button>
       </nav>
 
-      <div class="text-xs text-gray-400 space-y-3 leading-relaxed bg-gray-900/40 p-3 rounded-xl border border-gray-900">
-        <p class="text-cyan-300 font-bold text-[13px] flex items-center gap-1">⚡ 系統重構完成報告：</p>
-        <ul class="list-disc pl-4 space-y-1 text-[11px]">
-          <li>已將單機 HTML5 邏輯完全拆解至 <code class="text-purple-400 font-mono">/src</code>。</li>
-          <li>渲染引擎已成功切換至 <span class="text-yellow-400 font-bold">PixiJS WebGL 硬件加速</span>。</li>
-          <li>遊戲內物件皆由 <span class="text-emerald-400 font-bold">ECS 機制</span>即時管理。</li>
-        </ul>
-      </div>
-
-      <div class="mt-4 border-t border-gray-900 pt-4">
-        <span class="text-[10px] text-gray-500 font-mono tracking-wider block mb-2">PRO MODULE READY</span>
-        <div class="text-center py-6 border border-dashed border-gray-800 rounded-xl text-gray-600 text-xs">
-          武器/天賦樹資料組件綁定中
-        </div>
-      </div>
+      <div id="dynamic-panel" class="flex flex-col gap-2"></div>
     </aside>
-
   </div>
 
-  <footer class="bg-gray-950 border-t border-gray-900 py-1 flex justify-center items-center text-[10px] text-gray-600 font-mono">
-    COSMIC SENTINEL LABS // PIXIJS ENGINE RUNNING SMOOTHLY
+  <footer class="bg-gray-950 border-t border-gray-900 py-1 flex justify-center items-center text-[10px] text-gray-600 font-mono relative z-40">
+    COSMIC SENTINEL LABS // CSP COMPLIANT ENGINE
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.2/pixi.min.js"></script>
 
-  <script type="module">
-    import { GameLauncher } from './src/Game.js';
+  <script>
+    const gameState = {
+      gold: 0, level: 1, exp: 0, expNeeded: 100, statPoints: 4, talentPoints: 0, currentWave: 1, gameSpeed: 1,
+      attributes: {
+        maxHp: { name: "裝甲最大厚度", value: 100, step: 25, points: 0, icon: "🛡️" },
+        hpRegen: { name: "裝甲納米維修", value: 1.0, step: 0.6, points: 0, icon: "🔧" },
+        baseShield: { name: "磁能護盾電容", value: 50, step: 20, points: 0, icon: "🧲" },
+        atkPower: { name: "星能等離子炮", value: 10, step: 4, points: 0, icon: "⚡" }
+      },
+      skills: {
+        atkMult: { name: "能束頻寬增幅", level: 0, baseCost: 15, costGrowth: 1.35 },
+        spdMult: { name: "超重發電機超載", level: 0, baseCost: 25, costGrowth: 1.4 }
+      },
+      talents: {
+        multiShot: { name: "電磁分離多重炮", level: 0, maxLevel: 5, cost: 2 },
+        shieldRegen: { name: "星軌微型發電機", level: 0, maxLevel: 5, cost: 3 }
+      }
+    };
 
-    try {
-      // 1. 初始化遊戲實例
-      const game = new GameLauncher('canvas-container');
-      game.init();
-
-      // 2. 數據同步回呼
-      game.onStateUpdate = (state) => {
-        document.getElementById("top-gold").innerText = Math.round(state.gold).toLocaleString();
-        document.getElementById("top-talent-points").innerText = state.talentPoints;
-        document.getElementById("base-level").innerText = state.level;
-        document.getElementById("exp-text").innerText = `${state.exp} / ${state.expNeeded}`;
-        
-        const expPct = Math.min(100, (state.exp / state.expNeeded) * 100);
-        document.getElementById("exp-progress-bar").style.width = `${expPct}%`;
-
-        if (game.playerEntity && game.playerEntity.components.Health) {
-          const health = game.playerEntity.components.Health;
-          document.getElementById("hp-text").innerText = `${Math.round(health.hp)} / ${health.maxHp}`;
-          const hpPct = Math.min(100, (health.hp / health.maxHp) * 100);
-          document.getElementById("hp-progress-bar").style.width = `${hpPct}%`;
+    class SimpleEntityManager {
+      constructor(pixiApp) {
+        this.app = pixiApp;
+        this.entities = [];
+        this.nextId = 0;
+      }
+      createEntity() {
+        const entity = { id: this.nextId++, components: {} };
+        this.entities.push(entity);
+        return entity;
+      }
+      destroyEntity(id) {
+        const idx = this.entities.findIndex(e => e.id === id);
+        if (idx !== -1) {
+          const e = this.entities[idx];
+          if (e.components.sprite) this.app.stage.removeChild(e.components.sprite);
+          this.entities.splice(idx, 1);
         }
-
-        if (game.playerEntity && game.playerEntity.components.Shield) {
-          const shield = game.playerEntity.components.Shield;
-          document.getElementById("shield-text").innerText = `${Math.round(shield.shield)} / ${shield.maxShield}`;
-          const shieldPct = Math.min(100, (shield.shield / shield.maxShield) * 100);
-          document.getElementById("shield-progress-bar").style.width = `${shieldPct}%`;
+      }
+      clearEnemies() {
+        for (let i = this.entities.length - 1; i >= 0; i--) {
+          if (this.entities[i].components.isEnemy) this.destroyEntity(this.entities[i].id);
         }
-
-        document.getElementById("hud-wave").innerText = `WAVE ${state.currentWave}`;
-      };
-
-      // 3. 全域流速控制
-      window.setGameSpeed = (speed) => {
-        game.setSpeed(speed);
-        document.querySelectorAll(".speed-btn").forEach(btn => {
-          btn.classList.add("bg-gray-900", "border-gray-800", "text-gray-400");
-          btn.classList.remove("bg-cyan-400", "text-black");
-        });
-        const activeBtn = document.getElementById(`speed-btn-${speed}`);
-        if (activeBtn) {
-          activeBtn.classList.remove("bg-gray-900", "border-gray-800", "text-gray-400");
-          activeBtn.classList.add("bg-cyan-400", "text-black");
-        }
-      };
-
-    } catch (error) {
-      console.error("🚨 遊戲核心啟動崩潰，詳細錯誤訊息：", error);
+      }
     }
+
+    let app, em, playerEntity;
+    let currentTab = 'attr';
+    let lastShotTime = 0;
+
+    function initGameCore() {
+      app = new window.PIXI.Application({
+        width: 550, height: 550, backgroundColor: 0x010207, resolution: window.devicePixelRatio || 1, autoDensity: true
+      });
+      document.getElementById("canvas-container").appendChild(app.view);
+      app.view.style.width = '550px';
+      app.view.style.height = '550px';
+
+      em = new SimpleEntityManager(app);
+
+      playerEntity = em.createEntity();
+      playerEntity.components.position = { x: 275, y: 275 };
+      playerEntity.components.health = { hp: 100, maxHp: 100 };
+      playerEntity.components.shield = { shield: 50, maxShield: 50 };
+
+      const graphic = new window.PIXI.Graphics();
+      graphic.beginFill(0x1e293b).lineStyle(2, 0x0891b2).drawCircle(0, 0, 20).endFill();
+      graphic.beginFill(0x22d3ee).drawCircle(0, 0, 6).endFill();
+      app.stage.addChild(graphic);
+      playerEntity.components.sprite = graphic;
+
+      app.ticker.add(() => gameUpdateTick());
+      
+      // 綁定固定的流速控制按鈕事件 (符合 CSP 規範)
+      setupSpeedButtons();
+      
+      refreshUiDOM();
+    }
+
+    // 4. 遊戲主迴圈系統邏輯 (CSP 安全防護兼防空轉修正版)
+    function gameUpdateTick() {
+      // 【終極修正點】：防護網！如果玩家核心或 ECS 管理器尚未加載完畢，直接阻斷該幀，防止卡死
+      if (!playerEntity || !playerEntity.components || !em) {
+        return; 
+      }
+
+      const now = Date.now();
+      const dt = gameState.gameSpeed;
+
+      // 同步玩家基地與血盾上限值
+      const maxHp = gameState.attributes.maxHp.value + (gameState.attributes.maxHp.points * gameState.attributes.maxHp.step);
+      const maxShield = gameState.attributes.baseShield.value + (gameState.attributes.baseShield.points * gameState.attributes.baseShield.step);
+      
+      playerEntity.components.health.maxHp = maxHp;
+      playerEntity.components.shield.maxShield = maxShield;
+
+      // 自動維修裝甲與護盾回復
+      if (playerEntity.components.health.hp < maxHp) {
+        playerEntity.components.health.hp = Math.min(maxHp, playerEntity.components.health.hp + (gameState.attributes.hpRegen.value * (1/60) * dt));
+      }
+      if (playerEntity.components.shield.shield < maxShield) {
+        playerEntity.components.shield.shield = Math.min(maxShield, playerEntity.components.shield.shield + (1 * (1/60) * dt));
+      }
+
+      // 武器發射邏輯
+      const baseSpd = 2.5;
+      const spdBonus = 1 + (gameState.skills.spdMult.level * 0.1);
+      const fireInterval = 1000 / (baseSpd * spdBonus);
+
+      const enemies = em.entities.filter(e => e.components.isEnemy);
+
+      if (now - lastShotTime >= fireInterval / gameState.gameSpeed && enemies.length > 0) {
+        let closest = enemies[0];
+        let minDist = Infinity;
+        enemies.forEach(en => {
+          const dist = Math.hypot(en.components.position.x - 275, en.components.position.y - 275);
+          if (dist < minDist) { minDist = dist; closest = en; }
+        });
+
+        const bullet = em.createEntity();
+        bullet.components.position = { x: 275, y: 275 };
+        
+        const angle = Math.atan2(closest.components.position.y - 275, closest.components.position.x - 275);
+        bullet.components.velocity = { vx: Math.cos(angle) * 6, vy: Math.sin(angle) * 6 };
+        
+        const baseAtk = gameState.attributes.atkPower.value + (gameState.attributes.atkPower.points * gameState.attributes.atkPower.step);
+        const dmgBonus = 1 + (gameState.skills.atkMult.level * 0.2);
+        bullet.components.damage = Math.round(baseAtk * dmgBonus);
+
+        const bg = new window.PIXI.Graphics();
+        bg.beginFill(0x22d3ee).drawCircle(0, 0, 4).endFill();
+        app.stage.addChild(bg);
+        bullet.components.sprite = bg;
+
+        lastShotTime = now;
+      }
+
+      // 處理所有子彈與敵人的位移與碰撞
+      for (let i = em.entities.length - 1; i >= 0; i--) {
+        const e = em.entities[i];
+        
+        if (e.components.velocity && e.components.position) {
+          e.components.position.x += e.components.velocity.vx * dt;
+          e.components.position.y += e.components.velocity.vy * dt;
+        }
+
+        if (e.components.sprite && e.components.position) {
+          e.components.sprite.x = e.components.position.x;
+          e.components.sprite.y = e.components.position.y;
+        }
+
+        if (e.components.damage && e.components.position) {
+          if (e.components.position.x < 0 || e.components.position.x > 550 || e.components.position.y < 0 || e.components.position.y > 550) {
+            em.destroyEntity(e.id);
+            continue;
+          }
+
+          enemies.forEach(en => {
+            const dist = Math.hypot(e.components.position.x - en.components.position.x, e.components.position.y - en.components.position.y);
+            if (dist < 15) {
+              en.components.hp -= e.components.damage;
+              em.destroyEntity(e.id);
+
+              if (en.components.hp <= 0) {
+                gameState.gold += 10;
+                gameState.exp += 15;
+                em.destroyEntity(en.id);
+
+                if (gameState.exp >= gameState.expNeeded) {
+                  gameState.exp -= gameState.expNeeded;
+                  gameState.level++;
+                  gameState.statPoints += 4;
+                  gameState.expNeeded = Math.round(gameState.expNeeded * 1.25 + 85);
+                }
+              }
+            }
+          });
+        }
+
+        if (e.components.isEnemy && e.components.position) {
+          const dist = Math.hypot(e.components.position.x - 275, e.components.position.y - 275);
+          if (dist < 25) {
+            em.destroyEntity(e.id);
+            
+            if (playerEntity.components.shield.shield > 0) {
+              playerEntity.components.shield.shield = Math.max(0, playerEntity.components.shield.shield - 10);
+            } else {
+              playerEntity.components.health.hp = Math.max(0, playerEntity.components.health.hp - 15);
+            }
+
+            if (playerEntity.components.health.hp <= 0) {
+              gameState.talentPoints += Math.floor(gameState.currentWave * 0.5);
+              gameState.currentWave = 1;
+              gameState.gold = 0;
+              gameState.exp = 0;
+              playerEntity.components.health.hp = maxHp;
+              em.clearEnemies();
+            }
+          }
+        }
+      }
+
+      if (Math.random() < 0.02 * gameState.gameSpeed && enemies.length < 10) {
+        spawnAlienScout();
+      }
+
+      refreshUiDOM();
+    }
+
+    function spawnAlienScout() {
+      const edge = Math.floor(Math.random() * 4);
+      let x, y;
+      if (edge === 0) { x = Math.random() * 550; y = -10; }
+      else if (edge === 1) { x = 560; y = Math.random() * 550; }
+      else if (edge === 2) { x = Math.random() * 550; y = 560; }
+      else { x = -10; y = Math.random() * 550; }
+
+      const enemy = em.createEntity();
+      enemy.components.position = { x, y };
+      enemy.components.isEnemy = true;
+      enemy.components.hp = 15;
+
+      const dx = 275 - x; const dy = 275 - y; const angle = Math.atan2(dy, dx);
+      enemy.components.velocity = { vx: Math.cos(angle) * 0.9, vy: Math.sin(angle) * 0.9 };
+
+      const eg = new window.PIXI.Graphics();
+      eg.beginFill(0x06b6d4).moveTo(0, -8).lineTo(-8, 8).lineTo(8, 8).endFill();
+      app.stage.addChild(eg);
+      enemy.components.sprite = eg;
+    }
+
+    // ==========================================
+    // 🧪 100% CSP 安全規範：原生無痛事件綁定
+    // ==========================================
+    function refreshUiDOM() {
+      document.getElementById("top-gold").innerText = Math.round(gameState.gold).toLocaleString();
+      document.getElementById("top-talent-points").innerText = gameState.talentPoints;
+      document.getElementById("base-level").innerText = gameState.level;
+      document.getElementById("exp-text").innerText = `${gameState.exp} / ${gameState.expNeeded}`;
+      document.getElementById("exp-progress-bar").style.width = `${Math.min(100, (gameState.exp / gameState.expNeeded) * 100)}%`;
+      document.getElementById("hud-wave").innerText = `WAVE ${gameState.currentWave}`;
+
+      if (playerEntity) {
+        const h = playerEntity.components.health;
+        const s = playerEntity.components.shield;
+        document.getElementById("hp-text").innerText = `${Math.round(h.hp)} / ${h.maxHp}`;
+        document.getElementById("hp-progress-bar").style.width = `${(h.hp / h.maxHp) * 100}%`;
+        document.getElementById("shield-text").innerText = `${Math.round(s.shield)} / ${s.maxShield}`;
+        document.getElementById("shield-progress-bar").style.width = `${(s.shield / s.maxShield) * 100}%`;
+      }
+
+      const panel = document.getElementById("dynamic-panel");
+      panel.innerHTML = "";
+
+      if (currentTab === 'attr') {
+        const header = document.createElement("div");
+        header.className = "bg-gray-900/40 p-3 rounded-xl border border-gray-900 mb-2";
+        header.innerHTML = `<div class='text-[10px] text-gray-500'>可用核心加點</div><div class='text-xl font-bold text-cyan-400 font-mono'>${gameState.statPoints}</div>`;
+        panel.appendChild(header);
+
+        Object.keys(gameState.attributes).forEach(k => {
+          const attr = gameState.attributes[k];
+          const totalVal = attr.value + (attr.points * attr.step);
+          
+          const div = document.createElement("div");
+          div.className = "bg-gray-900/60 p-2.5 rounded-xl border border-gray-900 flex justify-between items-center";
+          
+          const infoDiv = document.createElement("div");
+          infoDiv.innerHTML = `<div class='text-[11px] font-bold text-gray-300'>${attr.icon} ${attr.name}</div><div class='text-xs font-mono text-cyan-400 mt-0.5'>${totalVal.toFixed(1)} <span class='text-gray-500 text-[10px]'>(+${attr.points}點)</span></div>`;
+          
+          const button = document.createElement("button");
+          button.className = "w-7 h-7 bg-cyan-950/20 hover:bg-cyan-400 border border-cyan-500/50 hover:text-black text-cyan-400 rounded-lg font-bold transition-all disabled:opacity-20 disabled:pointer-events-none";
+          button.innerText = "+";
+          if (gameState.statPoints <= 0) button.setAttribute("disabled", "true");
+
+          // 核心修正：使用符合 CSP 的 addEventListener 進行純記憶體點擊綁定
+          button.addEventListener("click", () => {
+            console.warn(`🚨 [CSP 放行] 成功加點屬性: ${k}`);
+            if (gameState.statPoints > 0) {
+              gameState.statPoints--;
+              gameState.attributes[k].points++;
+              refreshUiDOM();
+            }
+          });
+
+          div.appendChild(infoDiv);
+          div.appendChild(button);
+          panel.appendChild(div);
+        });
+
+      } else if (currentTab === 'skill') {
+        Object.keys(gameState.skills).forEach(k => {
+          const skill = gameState.skills[k];
+          const cost = Math.round(skill.baseCost * Math.pow(skill.costGrowth, skill.level));
+          
+          const div = document.createElement("div");
+          div.className = "bg-gray-900/60 p-2.5 rounded-xl border border-gray-900 flex justify-between items-center";
+          
+          const infoDiv = document.createElement("div");
+          infoDiv.innerHTML = `<div class='text-[11px] font-bold text-gray-300'>${skill.name}</div><div class='text-[10px] text-yellow-400 font-mono mt-0.5'>Lv.${skill.level}</div>`;
+          
+          const button = document.createElement("button");
+          button.className = "bg-yellow-950/20 hover:bg-yellow-400 border border-yellow-500/40 hover:text-black text-yellow-300 px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-all disabled:opacity-20 disabled:pointer-events-none";
+          button.innerText = `${cost.toLocaleString()}🪙`;
+          if (gameState.gold < cost) button.setAttribute("disabled", "true");
+
+          button.addEventListener("click", () => {
+            console.warn(`🚨 [CSP 放行] 成功研發科研: ${k}`);
+            if (gameState.gold >= cost) {
+              gameState.gold -= cost;
+              skill.level++;
+              refreshUiDOM();
+            }
+          });
+
+          div.appendChild(infoDiv);
+          div.appendChild(button);
+          panel.appendChild(div);
+        });
+
+      } else if (currentTab === 'talent') {
+        Object.keys(gameState.talents).forEach(k => {
+          const t = gameState.talents[k];
+          const isMax = t.level >= t.maxLevel;
+          
+          const div = document.createElement("div");
+          div.className = "bg-gray-900/30 border border-purple-900/30 p-3 rounded-xl flex flex-col gap-2";
+          
+          const topFlex = document.createElement("div");
+          topFlex.className = "flex justify-between items-center";
+          topFlex.innerHTML = `<span class='text-[11px] font-bold text-purple-300'>🪐 ${t.name}</span><span class='text-[9px] bg-purple-950 text-purple-200 border border-purple-800 px-1.5 py-0.5 rounded font-mono'>${t.level}/${t.maxLevel}</span>`;
+          
+          const button = document.createElement("button");
+          button.className = "w-full text-center py-1.5 rounded bg-purple-950/20 hover:bg-purple-600 border border-purple-600/30 text-purple-300 hover:text-white font-bold text-[10px] transition-all disabled:opacity-20 disabled:pointer-events-none";
+          button.innerText = isMax ? '已達星海極致' : `星海點 -${t.cost} 🧬`;
+          if (isMax || gameState.talentPoints < t.cost) button.setAttribute("disabled", "true");
+
+          button.addEventListener("click", () => {
+            console.warn(`🚨 [CSP 放行] 成功點亮天賦: ${k}`);
+            if (gameState.talentPoints >= t.cost && t.level < t.maxLevel) {
+              gameState.talentPoints -= t.cost;
+              t.level++;
+              refreshUiDOM();
+            }
+          });
+
+          div.appendChild(topFlex);
+          div.appendChild(button);
+          panel.appendChild(div);
+        });
+      }
+    }
+
+    // 導覽標籤頁切換與流速按鈕（全面改用標準靜態監聽）
+    document.getElementById("tab-btn-attr").addEventListener("click", () => { currentTab = 'attr'; updateTabStyles('attr'); refreshUiDOM(); });
+    document.getElementById("tab-btn-skill").addEventListener("click", () => { currentTab = 'skill'; updateTabStyles('skill'); refreshUiDOM(); });
+    document.getElementById("tab-btn-talent").addEventListener("click", () => { currentTab = 'talent'; updateTabStyles('talent'); refreshUiDOM(); });
+
+    function updateTabStyles(activeTab) {
+      ['attr', 'skill', 'talent'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.className = (t === activeTab) 
+          ? "border-b-2 border-cyan-400 text-cyan-400 pb-2 px-1" 
+          : "border-b-2 border-transparent text-gray-500 pb-2 px-1";
+      });
+    }
+
+    function setupSpeedButtons() {
+      [1, 2, 5].forEach(spd => {
+        const btn = document.getElementById(`speed-btn-${spd}`);
+        if (btn) {
+          btn.addEventListener("click", (e) => {
+            gameState.gameSpeed = spd;
+            [1, 2, 5].forEach(s => {
+              const b = document.getElementById(`speed-btn-${s}`);
+              b.className = (s === spd)
+                ? "speed-btn py-1 text-xs font-bold rounded bg-cyan-400 text-black"
+                : "speed-btn py-1 text-xs font-bold rounded bg-gray-900 border border-gray-800 text-gray-400 hover:text-white";
+            });
+          });
+        }
+      });
+    }
+
+    window.onload = initGameCore;
   </script>
 </body>
 </html>
