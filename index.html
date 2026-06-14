@@ -13,7 +13,6 @@
       color: #f3f4f6;
       user-select: none;
     }
-    /* 隱藏原生滾動條使頁面精緻 */
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: #0b0f19; }
     ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 2px; }
@@ -77,4 +76,125 @@
             <span id="shield-text" class="font-mono text-cyan-400 text-[9px]">50 / 50</span>
           </div>
           <div class="w-full bg-gray-950 h-2.5 rounded-full overflow-hidden border border-gray-900 p-[1px]">
-            <div id="shield-progress-bar" class="bg-gradient-to-
+            <div id="shield-progress-bar" class="bg-gradient-to-r from-cyan-400 to-blue-500 h-full w-[100%] rounded-full"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center text-[10px] text-gray-400 mb-1">
+            <span class="flex items-center gap-1">❤️ 核心裝甲主體</span>
+            <span id="hp-text" class="font-mono text-[9px]">100 / 100</span>
+          </div>
+          <div class="w-full bg-gray-950 h-2.5 rounded-full overflow-hidden border border-gray-900 p-[1px]">
+            <div id="hp-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-600 h-full w-[100%] rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 mt-auto">
+        <span class="text-[9px] text-gray-500 font-mono tracking-widest text-center">⏱️ 相對時空流速倍率</span>
+        <div class="grid grid-cols-3 gap-1">
+          <button onclick="setGameSpeed(1)" id="speed-btn-1" class="speed-btn py-1 text-xs font-bold rounded bg-cyan-400 text-black">1x</button>
+          <button onclick="setGameSpeed(2)" id="speed-btn-2" class="speed-btn py-1 text-xs font-bold rounded bg-gray-900 border border-gray-800 text-gray-400 hover:text-white">2x</button>
+          <button onclick="setGameSpeed(5)" id="speed-btn-5" class="speed-btn py-1 text-xs font-bold rounded bg-gray-900 border border-gray-800 text-gray-400 hover:text-white">5x</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-grow flex flex-col items-center justify-center bg-[#010207] p-4 relative">
+      <div class="absolute top-4 inset-x-8 flex justify-between items-center z-10 pointer-events-none">
+        <div>
+          <div class="text-cyan-400 font-extrabold text-xl font-mono tracking-wider" id="hud-wave">WAVE 1</div>
+          <div class="text-[10px] text-purple-400 font-mono">ECS 戰場動態監聽中...</div>
+        </div>
+      </div>
+
+      <div id="canvas-container" class="relative max-w-full max-h-full h-[550px] aspect-square rounded-2xl overflow-hidden border border-gray-900 bg-[#000002] shadow-2xl shadow-cyan-950/10">
+        </div>
+    </main>
+
+    <aside class="w-80 bg-gray-950/60 border-l border-gray-900 p-4 flex flex-col gap-3 flex-shrink-0 overflow-y-auto">
+      <nav class="flex border-b border-gray-900 text-[11px] font-bold">
+        <button class="border-b-2 border-cyan-400 text-cyan-400 pb-2 px-1.5">🔬 科研控制台</button>
+      </nav>
+
+      <div class="text-xs text-gray-400 space-y-3 leading-relaxed bg-gray-900/40 p-3 rounded-xl border border-gray-900">
+        <p class="text-cyan-300 font-bold text-[13px] flex items-center gap-1">⚡ 系統重構完成報告：</p>
+        <ul class="list-disc pl-4 space-y-1 text-[11px]">
+          <li>已將單機 HTML5 邏輯完全拆解至 <code class="text-purple-400 font-mono">/src</code>。</li>
+          <li>渲染引擎已成功切換至 <span class="text-yellow-400 font-bold">PixiJS WebGL 硬件加速</span>。</li>
+          <li>遊戲內物件皆由 <span class="text-emerald-400 font-bold">ECS 機制</span>即時管理。</li>
+        </ul>
+      </div>
+
+      <div class="mt-4 border-t border-gray-900 pt-4">
+        <span class="text-[10px] text-gray-500 font-mono tracking-wider block mb-2">PRO MODULE READY</span>
+        <div class="text-center py-6 border border-dashed border-gray-800 rounded-xl text-gray-600 text-xs">
+          武器/天賦樹資料組件綁定中
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="bg-gray-950 border-t border-gray-900 py-1 flex justify-center items-center text-[10px] text-gray-600 font-mono">
+    COSMIC SENTINEL LABS // PIXIJS ENGINE RUNNING SMOOTHLY
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.2/pixi.min.js"></script>
+
+  <script type="module">
+    import { GameLauncher } from './src/Game.js';
+
+    try {
+      // 1. 初始化遊戲實例
+      const game = new GameLauncher('canvas-container');
+      game.init();
+
+      // 2. 數據同步回呼
+      game.onStateUpdate = (state) => {
+        document.getElementById("top-gold").innerText = Math.round(state.gold).toLocaleString();
+        document.getElementById("top-talent-points").innerText = state.talentPoints;
+        document.getElementById("base-level").innerText = state.level;
+        document.getElementById("exp-text").innerText = `${state.exp} / ${state.expNeeded}`;
+        
+        const expPct = Math.min(100, (state.exp / state.expNeeded) * 100);
+        document.getElementById("exp-progress-bar").style.width = `${expPct}%`;
+
+        if (game.playerEntity && game.playerEntity.components.Health) {
+          const health = game.playerEntity.components.Health;
+          document.getElementById("hp-text").innerText = `${Math.round(health.hp)} / ${health.maxHp}`;
+          const hpPct = Math.min(100, (health.hp / health.maxHp) * 100);
+          document.getElementById("hp-progress-bar").style.width = `${hpPct}%`;
+        }
+
+        if (game.playerEntity && game.playerEntity.components.Shield) {
+          const shield = game.playerEntity.components.Shield;
+          document.getElementById("shield-text").innerText = `${Math.round(shield.shield)} / ${shield.maxShield}`;
+          const shieldPct = Math.min(100, (shield.shield / shield.maxShield) * 100);
+          document.getElementById("shield-progress-bar").style.width = `${shieldPct}%`;
+        }
+
+        document.getElementById("hud-wave").innerText = `WAVE ${state.currentWave}`;
+      };
+
+      // 3. 全域流速控制
+      window.setGameSpeed = (speed) => {
+        game.setSpeed(speed);
+        document.querySelectorAll(".speed-btn").forEach(btn => {
+          btn.classList.add("bg-gray-900", "border-gray-800", "text-gray-400");
+          btn.classList.remove("bg-cyan-400", "text-black");
+        });
+        const activeBtn = document.getElementById(`speed-btn-${speed}`);
+        if (activeBtn) {
+          activeBtn.classList.remove("bg-gray-900", "border-gray-800", "text-gray-400");
+          activeBtn.classList.add("bg-cyan-400", "text-black");
+        }
+      };
+
+    } catch (error) {
+      console.error("🚨 遊戲核心啟動崩潰，詳細錯誤訊息：", error);
+    }
+  </script>
+</body>
+</html>
